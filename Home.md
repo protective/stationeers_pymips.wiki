@@ -87,12 +87,16 @@ Lamp = label(d1, 'Lamp')
 
 while True:
     lamp_on = True
+    found_one = False
+
     a = 0
     while a < 4:  # TODO add for a in range
-        if Hydroponic.Occupied[a] and Hydroponic.Growth[a] < 4:
-            lamp_on = False
+        if Hydroponic.Occupied[a]:
+            found_one = True
+            if Hydroponic.Growth[a] < 4:
+                lamp_on = False
         a = a + 1
-    Lamp.On = lamp_on
+    Lamp.On = lamp_on and found_one
     yield_tick
 ```
 ### MIPS
@@ -100,26 +104,30 @@ while True:
 ```
 alias Hydroponic d0
 alias Lamp d1
-j 23
+j 27
 bne 1 0 5
-j 24
+j 28
 move r0 1
 move r1 0
-j 20
-slt r2 r1 4
-bne r2 0 11
+move r2 0
+j 23
+slt r3 r2 4
+bne r3 0 12
+j 24
+ls r3 d0 r2 Occupied
+bne r3 0 15
 j 21
-ls r2 d0 r1 Occupied
-ls r3 d0 r1 Growth
+move r1 1
+ls r3 d0 r2 Growth
 slt r3 r3 4
-and r2 r2 r3
-bne r2 0 17
-j 18
+bne r3 0 20
+j 21
 move r0 0
-add r2 r1 1
-move r1 r2
-j 8
-s d1 On r0
+add r3 r2 1
+move r2 r3
+j 9
+and r3 r0 r1
+s d1 On r3
 yield
 j 3
 ```
