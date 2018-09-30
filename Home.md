@@ -5,13 +5,13 @@
 
 # Usage
 
-`python pymips_main.py -i script.py
+`python pymips_main.py -i script.py [--debug]
 `
 
-`python pymips_main.py -i myscripts_dir/
+`python pymips_main.py -i myscripts_dir/ [--debug]
 `
 ## NIX Only
-`cat script.py | python pymips_main.py
+`cat script.py | python pymips_main.py [--debug]
 `
 
 # Examples
@@ -77,4 +77,45 @@ s d5 On r0
 s d4 On r1
 yield
 j 7
+```
+
+## Test if any slot is ready for harvest
+
+```
+Hydroponic = label(d0, 'Hydroponic')
+Lamp = label(d1, 'Lamp')
+
+while True:
+    Lamp.On = False
+    a = 0
+    while a < 3:  # TODO add for a in range
+        if Hydroponic.Growth[a] >= 1:
+            Lamp.On = True
+        a = a + 1
+    yield_tick
+```
+### MIPS
+
+```
+alias Hydroponic d0
+alias Lamp d1
+j 20
+bne 1 0 5
+j 21
+s d1 On 0
+move r0 0
+j 18
+slt r1 r0 3
+bne r1 0 11
+j 19
+ls r1 d0 r0 Growth
+sge r1 r1 1
+bne r1 0 15
+j 16
+s d1 On 1
+add r1 r0 1
+move r0 r1
+j 8
+yield
+j 3
 ```
