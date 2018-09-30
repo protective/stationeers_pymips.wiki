@@ -89,7 +89,7 @@ while True:
     Lamp.On = False
     a = 0
     while a < 3:  # TODO add for a in range
-        if Hydroponic.Growth[a] >= 1:
+        if Hydroponic.Growth[a] == 4:
             Lamp.On = True
         a = a + 1
     yield_tick
@@ -109,7 +109,7 @@ slt r1 r0 3
 bne r1 0 11
 j 19
 ls r1 d0 r0 Growth
-sge r1 r1 1
+seq r1 r1 4
 bne r1 0 15
 j 16
 s d1 On 1
