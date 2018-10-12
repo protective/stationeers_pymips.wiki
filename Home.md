@@ -49,30 +49,28 @@ alias Batteries_Average_reader d2
 alias Sensor d3
 alias HeaterBatchWriter d4
 alias CoolersBatchWriter d5
-j 33
+j 31
 bne 1 0 9
-j 34
+j 32
 move r0 0
 move r1 0
 l r2 d2 Ratio
 sgt r2 r2 10
 l r3 d0 Setting
 and r2 r2 r3
-bne r2 0 17
-j 30
+beq r2 0 28
 l r2 d3 Temperature
 sub r2 r2 273.15
 l r3 d1 Setting
-sub r5 r3 1
-slt r4 r2 r5
-bne r4 0 29
-add r5 r3 1
-sgt r4 r2 r5
-bne r4 0 27
-j 30
-move r0 1
-j 30
+sub r6 r3 1
+slt r4 r2 r6
+beq r4 0 24
 move r1 1
+j 28
+add r6 r3 1
+sgt r4 r2 r6
+beq r4 0 28
+move r0 1
 s d5 On r0
 s d4 On r1
 yield
@@ -104,27 +102,24 @@ while True:
 ```
 alias Hydroponic d0
 alias Lamp d1
-j 27
+j 24
 bne 1 0 5
-j 28
+j 25
 move r0 1
 move r1 0
 move r2 0
-j 23
+j 20
 slt r3 r2 4
 bne r3 0 12
-j 24
-ls r3 d0 r2 Occupied
-bne r3 0 15
 j 21
+ls r3 d0 r2 Occupied
+beq r3 0 19
 move r1 1
 ls r3 d0 r2 Growth
 slt r3 r3 4
-bne r3 0 20
-j 21
+beq r3 0 19
 move r0 0
-add r3 r2 1
-move r2 r3
+add r2 r2 1
 j 9
 and r3 r0 r1
 s d1 On r3
