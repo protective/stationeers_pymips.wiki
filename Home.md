@@ -126,3 +126,41 @@ s d1 On r3
 yield
 j 3
 ```
+
+## Simple Ore request example using reagent
+
+```
+autolate = label(d0, "Autolate")
+storage = label(d1, "Storage")
+
+while True:
+    if autolate.On:
+        if autolate.Reagent_Required_Copper:
+            storage.RequestHash = -404336834
+        elif autolate.Reagent_Required_Silicon:
+            storage.RequestHash = -290196476
+        storage.ClearMemory = True
+    yield_tick
+
+```
+### MIPS
+
+```
+alias Autolate d0
+alias Storage d1
+j 16
+bne 1 0 5
+j 17
+l r0 d0 On
+beq r0 0 15
+lr r0 d0 Required Copper
+beq r0 0 11
+s d1 RequestHash -404336834
+j 14
+lr r0 d0 Required Silicon
+beq r0 0 14
+s d1 RequestHash -290196476
+s d1 ClearMemory 1
+yield
+j 3
+```
