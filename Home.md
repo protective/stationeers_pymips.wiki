@@ -93,7 +93,7 @@ while True:
             found_one = True
             if Hydroponic.Growth[a] < 4:
                 lamp_on = False
-        a = a + 1
+        a += 1
     Lamp.On = lamp_on and found_one
     yield_tick
 ```
