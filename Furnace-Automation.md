@@ -2,7 +2,7 @@
 
 Setup furnace with chutes, pumps and vents.
 Require
-* 1 sealed furnace room that handle vacuum conditions
+* 1 Sealed furnace room that handle vacuum conditions
 * 1 Furnace
 * 2 Active vents
 * 1 Pasive vent outside base
@@ -14,7 +14,7 @@ Require
 
 Input the correct ratio of ores for the desired alloy. Select the Alloy hash on the AlloyHash device. Hit Button to initialize cycle then wait.
 
-fuel_pressure in Co IC may need ajusting depending on the fuel temp
+fuel_pressure in Co IC may need adjusting depending on the fuel temp
 
 ## Main IC PyMips
 ```
