@@ -16,6 +16,7 @@ Input the correct ratio of ores for the desired alloy. Select the Alloy hash on 
 
 fuel_pressure in Co IC may need ajusting depending on the fuel temp
 
+## Main IC PyMips
 ```
 furnace = label(d0, "Furnace")  # Furnace
 furnace_co_1 = label(d1, "CoIC")  # IC hosing for CoProcesser
@@ -93,7 +94,7 @@ while True:
 
 ```
 
-
+## Main IC MIPS
 ```
 alias Furnace d0
 alias CoIC d1
@@ -178,8 +179,7 @@ yield
 j 10
 ```
 
-
-
+## Co IC PyMips
 ```
 furnace_main_processor = label(d0, "MainIC")  # IC housing of main processor
 furnace = label(d2, "Furnace")  # Furnace
@@ -277,6 +277,7 @@ while True:
     yield_tick
 ```
 
+## Co IC MIPS
 ```
 alias MainIC d0
 alias Furnace d2
