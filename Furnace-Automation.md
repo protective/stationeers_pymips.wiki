@@ -1,6 +1,16 @@
 # Dual IC circuit for automatic furnace alloys
 
 Setup furnace with chutes, pumps and vents.
+Require
+* 1 sealed furnace room that handle vacuum conditions
+* 1 Furnace
+* 2 Active vents
+* 1 Pasive vent outside base
+* 1 PressureRegulator
+* 1 Volume Pump
+* n Chutes to connect Furnace outside room
+* Pipe Connection to 66% H2 O2 mix at ~-100c
+
 
 Input the correct ratio of ores for the desired alloy. Select the Alloy hash on the AlloyHash device. Hit Button to initialize cycle then wait.
 
@@ -10,7 +20,7 @@ fuel_pressure in Co IC may need ajusting depending on the fuel temp
 furnace = label(d0, "Furnace")  # Furnace
 furnace_co_1 = label(d1, "CoIC")  # IC hosing for CoProcesser
 furnace_pump = label(d2, "OutPump")  # Volume pump to empty furnace outpipe to outside
-outpipe_vent = label(d3, "OutVent")  # Active vent to vent Furnace outpipe into room set outward
+outpipe_vent = label(d3, "OutVent")  # Active vent to vent Furnace outpipe into furnace room set outward (used to completely empty outpipe)
 room_vent = label(d4, "RoomVent")  # Active vent to vacuum furnace room set inward
 online = label(d5, "Switch")  # Button switch to Activate. Can also Deactivate cycle in state 1
 
