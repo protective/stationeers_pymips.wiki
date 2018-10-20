@@ -1,4 +1,4 @@
-# Dual IC Control circuit for automatic furnace alloys
+# Dual IC circuit for automatic furnace alloys
 
 ```
 furnace = label(d0, "Furnace")  # Furnace
