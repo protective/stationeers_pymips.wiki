@@ -3,6 +3,9 @@
 Setup furnace with chutes, pumps and vents.
 Require
 * 1 Sealed furnace room that handle vacuum conditions
+* 2 IC10 with housing
+* 1 Activation Button
+* 1 Hash selector
 * 1 Furnace
 * 2 Active vents
 * 1 Pasive vent outside base
