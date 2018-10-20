@@ -1,5 +1,11 @@
 # Dual IC circuit for automatic furnace alloys
 
+Setup furnace with chutes, pumps and vents.
+
+Input the correct ratio of ores for the desired alloy. Select the Alloy hash on the AlloyHash device. Hit Button to initialize cycle then wait.
+
+fuel_pressure in Co IC may need ajusting depending on the fuel temp
+
 ```
 furnace = label(d0, "Furnace")  # Furnace
 furnace_co_1 = label(d1, "CoIC")  # IC hosing for CoProcesser
